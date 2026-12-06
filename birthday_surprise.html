@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise</title>
+<style>
+:root{--rose:#e85d83;--deep:#9e315c;--cream:#fff8f7;--ink:#563b49}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff7f5,#ffe3eb 55%,#f9d8e7);min-height:100vh;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;color:#e987a5;opacity:.45;animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+main{position:relative;z-index:1;width:min(720px,92vw);margin:32px auto;padding:28px 22px 46px;text-align:center}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#b65a79;font:600 11px Arial,sans-serif}
+h1{font-size:clamp(42px,9vw,72px);line-height:1.02;margin:14px 0;color:#a83e67;font-weight:normal}
+.subtitle{font-size:19px;line-height:1.6;max-width:520px;margin:0 auto 22px}
+.panel{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.9);border-radius:26px;padding:25px;box-shadow:0 18px 55px rgba(153,62,99,.12);backdrop-filter:blur(8px);margin:20px auto}
+button,.upload-label{border:0;border-radius:999px;background:linear-gradient(110deg,#d94f7b,#a83e67);color:white;padding:14px 23px;font:600 14px Arial,sans-serif;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 20px #d85b833d;transition:.2s}
+button:hover,.upload-label:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.secondary{background:#fff;color:#a83e67;border:1px solid #f0b6c9;box-shadow:none}
+.envelope{width:190px;height:125px;margin:24px auto 18px;position:relative;background:#f4a9bd;border-radius:8px;cursor:pointer;box-shadow:0 12px 25px #a83e6730}
+.envelope:before{content:"";position:absolute;inset:0;background:#ee91ad;clip-path:polygon(0 0,100% 0,50% 57%)}
+.envelope:after{content:"♥";position:absolute;left:0;right:0;top:42px;color:#fff;font-size:31px}
+#letter{display:none;text-align:left;line-height:1.85;font-size:18px;white-space:pre-line}
+#letter.show{display:block;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+input[type=text]{width:min(280px,100%);padding:12px 15px;border:1px solid #efb7c9;border-radius:12px;background:#fffafb;font:15px Arial;color:var(--ink);outline:none}
+input:focus{border-color:#d94f7b}
+.photo{width:100%;max-height:340px;object-fit:cover;border-radius:18px;display:none;margin-top:15px}
+.small{font:12px Arial,sans-serif;color:#956b7b;line-height:1.6}
+.sparkle{font-size:26px;letter-spacing:8px;color:#d77796}
+footer{font:12px Arial,sans-serif;color:#986f7e;margin-top:28px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media(max-width:480px){main{padding:24px 12px 35px}.panel{padding:21px 16px}.subtitle{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div><canvas id="confetti"></canvas>
+<main>
+  <div class="eyebrow">A little something made with love</div>
+  <div class="sparkle">✧ ♡ ✧</div>
+  <h1>Happy Birthday,<br><span id="heroName">My Love</span>!</h1>
+  <p class="subtitle">Today is all about you — your smile, your heart, and the beautiful light you bring into my world.</p>
+
+  <section class="panel">
+    <p class="eyebrow">First, make it yours</p>
+    <p style="margin:8px 0 13px">What should this surprise call her?</p>
+    <input id="nameInput" type="text" placeholder="Her name or your favourite nickname" maxlength="28">
+    <button onclick="setName()" style="margin-left:6px">Personalise</button>
+    <p class="small">You can change this any time. No account or payment needed.</p>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">A message just for you</div>
+    <div class="envelope" role="button" tabindex="0" aria-label="Open your love letter" onclick="openLetter()"></div>
+    <p style="margin:0 0 16px">Tap the little envelope to open your letter 💌</p>
+    <div id="letter">My favourite person,
+
+Happy Birthday, beautiful. I hope today brings you a hundred reasons to smile and reminds you how loved and appreciated you are.
+
+You make ordinary moments feel special just by being in them. Thank you for your laughter, your kindness, and all the little things that make you wonderfully you.
+
+I wish you a year filled with gentle days, exciting dreams, unexpected happiness, and everything your heart has been hoping for.
+
+If I could wrap one feeling into a gift, it would be this: I hope you always see even a little of the magic that I see in you.
+
+Have the loveliest birthday. Keep shining, today and always.
+
+With all my love,
+Someone who feels lucky to have you ❤️</div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">A little memory corner</div>
+    <h2 style="font-weight:normal;color:#a83e67;margin:10px 0">One picture, a thousand feelings</h2>
+    <p class="small">Add a favourite photo of her or a memory you share. It stays on this device — it isn't uploaded anywhere.</p>
+    <label class="upload-label" for="photoInput">＋ Add a photo</label>
+    <input id="photoInput" type="file" accept="image/*" hidden>
+    <img id="photoPreview" class="photo" alt="Your chosen memory">
+  </section>
+
+  <section class="panel">
+    <div class="sparkle">✧ ✧ ✧</div>
+    <h2 style="font-weight:normal;color:#a83e67;font-size:30px">Make a wish, birthday girl!</h2>
+    <p class="subtitle" style="font-size:17px">May your next chapter be softer, brighter, sweeter, and full of beautiful surprises.</p>
+    <button onclick="celebrate()">Tap for a birthday wish ✨</button>
+    <p id="wish" style="min-height:28px;color:#a83e67;font-size:18px"></p>
+  </section>
+  <footer>Made with ♡, just for you. <br>Tip: Save this file and send it to her as an attachment, or host it free on GitHub Pages.</footer>
+</main>
+<script>
+const heartBox=document.getElementById('hearts');
+for(let i=0;i<22;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][i%3];h.style.left=Math.random()*100+'%';h.style.animationDuration=(9+Math.random()*12)+'s';h.style.animationDelay=(-Math.random()*18)+'s';h.style.fontSize=(14+Math.random()*22)+'px';heartBox.appendChild(h)}
+function setName(){let n=document.getElementById('nameInput').value.trim();if(n){document.getElementById('heroName').textContent=n;document.title='Happy Birthday, '+n+'!'}else{document.getElementById('nameInput').focus()}}
+function openLetter(){document.getElementById('letter').classList.toggle('show');document.querySelector('.envelope').style.transform='scale(.96)'}
+document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(f){let img=document.getElementById('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block'}});
+function celebrate(){document.getElementById('wish').textContent='May every lovely thing find its way to you. Happy Birthday! ❤️';confetti()}
+function confetti(){let c=document.getElementById('confetti'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let bits=Array.from({length:130},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,v:2+Math.random()*4,s:3+Math.random()*5,a:Math.random()*6.2}));let frames=0;function draw(){ctx.clearRect(0,0,c.width,c.height);bits.forEach(b=>{b.y+=b.v;b.x+=Math.sin(b.y/25);ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.fillStyle=['#e85d83','#f3b6c9','#d8a84e','#fff'][Math.floor(Math.random()*4)];ctx.fillRect(0,0,b.s,b.s*1.7);ctx.restore()});if(++frames<150)requestAnimationFrame(draw);else ctx.clearRect(0,0,c.width,c.height)}draw()}
+</script>
+</body>
+</html>
